@@ -6,6 +6,8 @@ import com.ga3t.taskmanager.entity.TaskEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -16,8 +18,13 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long> {
 
     Optional<TaskEntity> findByIdAndUserId(Long taskId, Long userId);
     Page<TaskEntity> findByUserId(Long userId, Pageable pageable);
+
+
     Page<TaskEntity> findByUserIdAndStatus(Long userId, Status status, Pageable pageable);
+
+
     Page<TaskEntity> findByUserIdAndPriority(Long userId, Priority priority, Pageable pageable);
+
     Page<TaskEntity> findByUserIdAndStatusAndPriority(
             Long userId, Status status, Priority priority, Pageable pageable);
 
