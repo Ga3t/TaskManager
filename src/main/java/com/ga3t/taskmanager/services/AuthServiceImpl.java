@@ -5,6 +5,7 @@ import com.ga3t.taskmanager.dto.LoginRequest;
 import com.ga3t.taskmanager.dto.RegisterRequest;
 import com.ga3t.taskmanager.entity.Role;
 import com.ga3t.taskmanager.entity.UserEntity;
+import com.ga3t.taskmanager.exception.UserAlreadyExistsException;
 import com.ga3t.taskmanager.exception.UserNotFoundException;
 import com.ga3t.taskmanager.repository.UserRepository;
 import com.ga3t.taskmanager.security.JwtService;
@@ -27,11 +28,11 @@ public class AuthServiceImpl implements AuthService{
     public AuthResponse register(RegisterRequest request) {
 
         if(userRepository.existsByUsername(request.username())){
-            throw new RuntimeException("Username already exists");
+            throw new UserAlreadyExistsException("Username already exists");
         }
 
         if(userRepository.existsByEmail(request.email())){
-            throw new RuntimeException("Email already exists");
+            throw new UserAlreadyExistsException("Email already exists");
         }
 
         UserEntity user = new UserEntity();

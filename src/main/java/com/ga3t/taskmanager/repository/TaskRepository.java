@@ -18,6 +18,8 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long> {
     Page<TaskEntity> findByUserId(Long userId, Pageable pageable);
     Page<TaskEntity> findByUserIdAndStatus(Long userId, Status status, Pageable pageable);
     Page<TaskEntity> findByUserIdAndPriority(Long userId, Priority priority, Pageable pageable);
+    Page<TaskEntity> findByUserIdAndStatusAndPriority(
+            Long userId, Status status, Priority priority, Pageable pageable);
 
     boolean existsByIdAndUserId(Long taskId, Long userId);
 

@@ -5,19 +5,17 @@ import com.ga3t.taskmanager.dto.TaskDto;
 import com.ga3t.taskmanager.dto.TaskResponseDto;
 import com.ga3t.taskmanager.entity.TaskEntity;
 import com.ga3t.taskmanager.entity.UserEntity;
-import com.ga3t.taskmanager.exception.TasksNotFoundException;
+import com.ga3t.taskmanager.exception.TaskNotFoundException;
 import com.ga3t.taskmanager.exception.UserNotFoundException;
 import com.ga3t.taskmanager.mapper.TaskMapper;
 import com.ga3t.taskmanager.repository.TaskRepository;
 import com.ga3t.taskmanager.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -49,7 +47,7 @@ public class TaskServiceImpl implements TaskService{
     public TaskDto getTaskById(Long userId, Long taskId) {
 
         TaskEntity task = taskRepository.findByIdAndUserId(taskId,userId).orElseThrow(
-                ()-> new TasksNotFoundException("Task not found: "+taskId));
+                ()-> new TaskNotFoundException("Task not found: "+taskId));
 
         return taskMapper.toDto(task);
     }
@@ -59,7 +57,7 @@ public class TaskServiceImpl implements TaskService{
 
         TaskEntity task= taskMapper.toEntity(taskDto);
         UserEntity user = userRepository.findById(userId)
-                .orElseThrow(()-> new UserNotFoundException(""));
+                .orElseThrow(()-> new UserNotFoundException("User not found"+ userId));
         task.setUser(user);
 
         taskRepository.save(task);
@@ -71,7 +69,7 @@ public class TaskServiceImpl implements TaskService{
     public TaskDto updateTask(Long userId, TaskDto taskDto) {
 
         TaskEntity task = taskRepository.findByIdAndUserId(taskDto.id(), userId)
-                .orElseThrow(()-> new TasksNotFoundException("Task not found: "+ taskDto.id()));
+                .orElseThrow(()-> new TaskNotFoundException("Task not found: "+ taskDto.id()));
 
         task.setTitle(taskDto.title());
         task.setDescription(taskDto.description());
@@ -87,7 +85,7 @@ public class TaskServiceImpl implements TaskService{
     public void deleteTask(Long userId, Long taskId) {
 
         TaskEntity task = taskRepository.findByIdAndUserId(taskId, userId)
-                .orElseThrow(()-> new TasksNotFoundException("Task not found: "+taskId));
+                .orElseThrow(()-> new TaskNotFoundException("Task not found: "+taskId));
 
         taskRepository.delete(task);
     }
